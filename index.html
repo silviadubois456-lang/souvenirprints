@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Souvenir Prints — Tienda</title>
+  <meta name="description" content="Imanes y souvenirs personalizados. Pedido simple, pago seguro." />
+
+  <style>
+    :root{
+      --bg1:#0b1220;
+      --bg2:#0f1b35;
+      --card:rgba(255,255,255,.06);
+      --stroke:rgba(255,255,255,.12);
+      --text:#e8eefc;
+      --muted:rgba(232,238,252,.72);
+      --accent:#a78bfa;
+      --ok:#36d399;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      background-color: var(--bg1);
+      background-image:
+        radial-gradient(1000px 600px at 15% 10%, rgba(167,139,250,.20), transparent 60%),
+        radial-gradient(900px 550px at 90% 20%, rgba(54,211,153,.12), transparent 55%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      padding:24px;
+    }
+    a{color:inherit}
+    .wrap{width:min(1100px,100%); margin:0 auto; display:grid; gap:16px;}
+    .card{
+      background:var(--card);
+      border:1px solid var(--stroke);
+      border-radius:22px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    header{padding:22px}
+    .topbar{display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+    .badge{
+      display:inline-flex; gap:10px; align-items:center;
+      padding:10px 14px; border-radius:999px;
+      background:rgba(167,139,250,.12);
+      border:1px solid rgba(167,139,250,.26);
+      font-weight:900; font-size:14px;
+      white-space:nowrap;
+    }
+    .langs{display:flex; gap:8px; flex-wrap:wrap}
+    .langbtn{
+      appearance:none; border:1px solid var(--stroke); cursor:pointer;
+      padding:8px 10px; border-radius:12px;
+      background:rgba(255,255,255,.04);
+      color:rgba(232,238,252,.95);
+      font-weight:900;
+    }
+    .langbtn[aria-pressed="true"]{
+      background:rgba(167,139,250,.20);
+      border-color:rgba(167,139,250,.35);
+    }
+    h1{margin:14px 0 8px; font-size:36px; letter-spacing:-.5px}
+    .sub{margin:0; color:var(--muted); line-height:1.6}
+
+    .hero{
+      padding:0 22px 22px;
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:12px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){ .hero{grid-template-columns:1fr;} }
+
+    .heroCard{
+      border:1px solid var(--stroke);
+      background:rgba(255,255,255,.04);
+      border-radius:18px;
+      overflow:hidden;
+      min-height:260px;
+      display:flex; flex-direction:column;
+    }
+
+    .heroMedia{
+      flex:1;
+      background:#111827;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:14px;
+      min-height:260px;
+      position:relative;
+    }
+
+    /* Image */
+    .heroMedia img{
+      max-width:100%;
+      max-height:100%;
+      width:auto;
+      height:auto;
+      object-fit:contain;
+      border-radius:16px;
+      background:#fff;
+      padding:10px;
+      display:block;
+    }
+
+    /* Placeholder caché par défaut */
+    .ph{
+      color:rgba(232,238,252,.70);
+      font-weight:950;
+      text-align:center;
+      padding:18px;
+      display:none;
+    }
+
+    /* Si l'image est cassée (ou supprimée) => on cache l'image et on montre le placeholder */
+    .heroMedia img.is-broken{ display:none; }
+    .heroMedia img.is-broken + .ph{ display:block; }
+
+    .heroBody{padding:14px 14px 16px; display:grid; gap:10px}
+    .kpis{display:flex; gap:10px; flex-wrap:wrap}
+    .kpi{
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid var(--stroke);
+      background:rgba(255,255,255,.03);
+      font-weight:950;
+      color:rgba(232,238,252,.88);
+    }
+
+    .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .btn{
+      appearance:none; border:none; cursor:pointer;
+      padding:12px 14px; border-radius:14px;
+      font-weight:950; letter-spacing:.2px;
+      display:inline-flex; align-items:center; gap:10px;
+      color:#0a0f1a;
+      background: linear-gradient(135deg, var(--accent), #d9c6ff);
+      text-decoration:none;
+    }
+    .btn.secondary{
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      border:1px solid var(--stroke);
+    }
+    .btn.ok{background: linear-gradient(135deg, var(--ok), #b7f7de);}
+
+    .note{
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.18);
+      border-radius:16px;
+      padding:12px 14px;
+      color:rgba(232,238,252,.80);
+      font-size:14px;
+      line-height:1.55;
+    }
+
+    .pill{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:8px 10px; border-radius:12px;
+      border:1px solid var(--stroke);
+      background:rgba(255,255,255,.03);
+      color:rgba(232,238,252,.82);
+      font-weight:950;
+      width:max-content;
+    }
+
+    .grid{
+      padding:18px 22px 22px;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+    }
+    @media (max-width: 900px){ .grid{grid-template-columns:1fr 1fr;} }
+    @media (max-width: 540px){ .grid{grid-template-columns:1fr;} }
+    .item{
+      padding:16px; border-radius:18px;
+      border:1px solid var(--stroke);
+      background:rgba(255,255,255,.04);
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .thumb{
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.18);
+      height:180px;
+      overflow:hidden;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .thumb .ph{display:block; padding:10px}
+
+    .price{color:rgba(232,238,252,.92); font-weight:950}
+    .muted{color:var(--muted); font-size:14px; line-height:1.5}
+
+    .section{padding:18px 22px 22px}
+    .divider{height:1px; background:rgba(255,255,255,.10); margin:10px 0}
+
+    .contactRow{display:grid; grid-template-columns: 1fr 1fr; gap:12px}
+    @media (max-width: 900px){ .contactRow{grid-template-columns:1fr;} }
+
+    .field{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.16);
+      color:var(--text);
+      outline:none;
+      font-weight:800;
+    }
+    textarea.field{min-height:110px; resize:vertical}
+    .help{color:rgba(232,238,252,.65); font-size:13px; line-height:1.5}
+    .small{font-size:12px; color:rgba(232,238,252,.58)}
+
+    footer{
+      padding:14px 22px 20px;
+      color:rgba(232,238,252,.55);
+      font-size:12px;
+      border-top:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.02);
+      display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    }
+
+    /* Langues */
+    [data-lang]:not(body){display:none}
+    body[data-lang="es"] [data-lang="es"],
+    body[data-lang="fr"] [data-lang="fr"],
+    body[data-lang="en"] [data-lang="en"]{display:block}
+
+    .inlineLang [data-lang]:not(body){display:none}
+    body[data-lang="es"] .inlineLang [data-lang="es"],
+    body[data-lang="fr"] .inlineLang [data-lang="fr"],
+    body[data-lang="en"] .inlineLang [data-lang="en"]{display:inline}
+  </style>
+</head>
+
+<body data-lang="es">
+  <main class="wrap">
+    <section class="card">
+      <header>
+        <div class="topbar">
+          <div class="badge">
+            <span class="inlineLang">
+              <span data-lang="es">🧲 Imanes & recuerdos personalizados</span>
+              <span data-lang="fr">🧲 Aimants & souvenirs personnalisés</span>
+              <span data-lang="en">🧲 Custom magnets & souvenirs</span>
+            </span>
+          </div>
+
+          <div class="langs" aria-label="Language selector">
+            <button class="langbtn" type="button" data-setlang="es" aria-pressed="true">ES</button>
+            <button class="langbtn" type="button" data-setlang="fr" aria-pressed="false">FR</button>
+            <button class="langbtn" type="button" data-setlang="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+
+        <h1>Souvenir Prints</h1>
+        <p class="sub inlineLang">
+          <span data-lang="es">Convierte tus fotos o recuerdos favoritos en imanes personalizados. Pedido rápido y sin complicaciones.</span>
+          <span data-lang="fr">Transforme tes photos ou souvenirs en aimants personnalisés. Commande rapide, sans prise de tête.</span>
+          <span data-lang="en">Turn your photos or memories into custom magnets. Fast, simple ordering.</span>
+        </p>
+      </header>
+
+      <div class="hero">
+        <!-- HERO 1 -->
+        <div class="heroCard">
+          <div class="heroMedia">
+            <img id="promoMain" src="images/promo-1.jpg" alt="Souvenir Prints — presentación" loading="lazy">
+            <div class="ph inlineLang">
+              <span data-lang="es">(Imagen de presentación)<br>Copia tu foto aquí como <strong>promo-1.jpg</strong><br>(dentro del dossier <strong>images</strong>)</span>
+              <span data-lang="fr">(Image de présentation)<br>Copie ta photo ici comme <strong>promo-1.jpg</strong><br>(dans le dossier <strong>images</strong>)</span>
+              <span data-lang="en">(Hero image)<br>Put your photo here as <strong>promo-1.jpg</strong><br>(inside the <strong>images</strong> folder)</span>
+            </div>
+          </div>
+
+          <div class="heroBody">
+            <div class="kpis">
+              <div class="kpi inlineLang">
+                <span data-lang="es">✅ Entrega: 24–48h</span>
+                <span data-lang="fr">✅ Délai: 24–48h</span>
+                <span data-lang="en">✅ Delivery: 24–48h</span>
+              </div>
+              <div class="kpi inlineLang">
+                <span data-lang="es">🛡️ PayPal o Bizum</span>
+                <span data-lang="fr">🛡️ PayPal ou Bizum</span>
+                <span data-lang="en">🛡️ PayPal or Bizum</span>
+              </div>
+              <div class="kpi inlineLang">
+                <span data-lang="es">💬 WhatsApp soporte</span>
+                <span data-lang="fr">💬 Support WhatsApp</span>
+                <span data-lang="en">💬 WhatsApp support</span>
+              </div>
+            </div>
+
+            <div class="note inlineLang">
+              <span data-lang="es"><strong>Cómo funciona:</strong> eliges, envías foto + texto, confirmamos y pagas. Confirmación por email.</span>
+              <span data-lang="fr"><strong>Comment ça marche :</strong> tu choisis, tu envoies photo + texte, on confirme puis tu payes. Email de confirmation.</span>
+              <span data-lang="en"><strong>How it works:</strong> choose, send photo + text, we confirm and you pay. Email confirmation.</span>
+            </div>
+
+            <div class="row">
+              <a class="btn ok" href="#order">
+                <span class="inlineLang">
+                  <span data-lang="es">🛒 Hacer un pedido</span>
+                  <span data-lang="fr">🛒 Passer commande</span>
+                  <span data-lang="en">🛒 Place an order</span>
+                </span>
+              </a>
+              <a class="btn secondary" href="https://vm.tiktok.com/ZNRkC7dHo/" target="_blank" rel="noopener">🎥 TikTok 1</a>
+              <a class="btn secondary" href="https://vm.tiktok.com/ZNRkXRxgq/" target="_blank" rel="noopener">🎥 TikTok 2</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- HERO 2 -->
+        <div class="heroCard">
+          <div class="heroMedia">
+            <img id="promoAlt" src="images/promo-2.jpg" alt="Souvenir Prints — colección" loading="lazy">
+            <div class="ph inlineLang">
+              <span data-lang="es">(Imagen extra)<br>Copia tu foto aquí como <strong>promo-2.jpg</strong><br>(dentro del dossier <strong>images</strong>)</span>
+              <span data-lang="fr">(Image extra)<br>Copie ta photo ici comme <strong>promo-2.jpg</strong><br>(dans le dossier <strong>images</strong>)</span>
+              <span data-lang="en">(Extra image)<br>Put your photo here as <strong>promo-2.jpg</strong><br>(inside the <strong>images</strong> folder)</span>
+            </div>
+          </div>
+
+          <div class="heroBody">
+            <div class="pill inlineLang">
+              <span data-lang="es">📌 Ideal para regalos</span>
+              <span data-lang="fr">📌 Parfait en cadeau</span>
+              <span data-lang="en">📌 Great as a gift</span>
+            </div>
+            <div class="help inlineLang">
+              <span data-lang="es">¿Quieres que recorte y limpie tus capturas Instagram para web? Envíame las imágenes en original.</span>
+              <span data-lang="fr">Tu veux que je recadre/nettoie tes captures Instagram pour le web ? Envoie les images originales.</span>
+              <span data-lang="en">Want me to crop/clean Instagram screenshots for the web? Send the original images.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SHOP -->
+      <div class="grid" id="shop">
+        <div class="item">
+          <div class="thumb">
+            <div class="ph inlineLang">
+              <span data-lang="es">Imagen producto 1</span>
+              <span data-lang="fr">Image produit 1</span>
+              <span data-lang="en">Product image 1</span>
+            </div>
+          </div>
+          <div class="row" style="justify-content:space-between;">
+            <strong class="inlineLang"><span data-lang="es">Imán personalizado</span><span data-lang="fr">Aimant personnalisé</span><span data-lang="en">Custom magnet</span></strong>
+            <span class="price">19€</span>
+          </div>
+          <div class="muted inlineLang"><span data-lang="es">1 foto · texto opcional · acabado premium</span><span data-lang="fr">1 photo · texte optionnel · finition premium</span><span data-lang="en">1 photo · optional text · premium finish</span></div>
+          <div class="row">
+            <a class="btn" href="#order" data-pick="Imán personalizado — 19€">🛒 <span class="inlineLang"><span data-lang="es">Pedir</span><span data-lang="fr">Commander</span><span data-lang="en">Order</span></span></a>
+            <a class="btn secondary" href="#contact">📩 <span class="inlineLang"><span data-lang="es">Pregunta</span><span data-lang="fr">Question</span><span data-lang="en">Question</span></span></a>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="thumb">
+            <div class="ph inlineLang">
+              <span data-lang="es">Imagen producto 2</span>
+              <span data-lang="fr">Image produit 2</span>
+              <span data-lang="en">Product image 2</span>
+            </div>
+          </div>
+          <div class="row" style="justify-content:space-between;">
+            <strong class="inlineLang"><span data-lang="es">Pack 3 imanes</span><span data-lang="fr">Pack 3 aimants</span><span data-lang="en">3 magnets pack</span></strong>
+            <span class="price">49€</span>
+          </div>
+          <div class="muted inlineLang"><span data-lang="es">3 fotos · estilo coherente · revisión incluida</span><span data-lang="fr">3 photos · style cohérent · révision incluse</span><span data-lang="en">3 photos · consistent style · revision included</span></div>
+          <div class="row">
+            <a class="btn" href="#order" data-pick="Pack 3 imanes — 49€">🛒 <span class="inlineLang"><span data-lang="es">Pedir</span><span data-lang="fr">Commander</span><span data-lang="en">Order</span></span></a>
+            <a class="btn secondary" href="#contact">📩 <span class="inlineLang"><span data-lang="es">Pregunta</span><span data-lang="fr">Question</span><span data-lang="en">Question</span></span></a>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="thumb">
+            <div class="ph inlineLang">
+              <span data-lang="es">Imagen producto 3</span>
+              <span data-lang="fr">Image produit 3</span>
+              <span data-lang="en">Product image 3</span>
+            </div>
+          </div>
+          <div class="row" style="justify-content:space-between;">
+            <strong class="inlineLang"><span data-lang="es">Tarjeta / dedicatoria</span><span data-lang="fr">Carte / dédicace</span><span data-lang="en">Card / message</span></strong>
+            <span class="price">12€</span>
+          </div>
+          <div class="muted inlineLang"><span data-lang="es">Entrega digital · texto + estilo</span><span data-lang="fr">Livraison digitale · texte + style</span><span data-lang="en">Digital delivery · text + style</span></div>
+          <div class="row">
+            <a class="btn" href="#order" data-pick="Tarjeta / dedicatoria — 12€">🛒 <span class="inlineLang"><span data-lang="es">Pedir</span><span data-lang="fr">Commander</span><span data-lang="en">Order</span></span></a>
+            <a class="btn secondary" href="#contact">📩 <span class="inlineLang"><span data-lang="es">Pregunta</span><span data-lang="fr">Question</span><span data-lang="en">Question</span></span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ORDER -->
+      <div class="section" id="order">
+        <div class="pill inlineLang"><span data-lang="es">🛒 Pedido</span><span data-lang="fr">🛒 Commande</span><span data-lang="en">🛒 Order</span></div>
+        <p class="sub inlineLang" style="margin-top:10px">
+          <span data-lang="es">Rellena y pulsa “Enviar por email”. Se prepara un correo a <strong>souvenirs.prints@gmail.com</strong>.</span>
+          <span data-lang="fr">Remplis et clique “Envoyer par email”. Ça prépare un mail à <strong>souvenirs.prints@gmail.com</strong>.</span>
+          <span data-lang="en">Fill and click “Send by email”. It prepares an email to <strong>souvenirs.prints@gmail.com</strong>.</span>
+        </p>
+        <div class="divider"></div>
+
+        <div class="contactRow">
+          <div>
+            <label class="small inlineLang"><span data-lang="es">Nombre</span><span data-lang="fr">Nom</span><span data-lang="en">Name</span></label>
+            <input id="o_name" class="field" placeholder="Nombre / Name" />
+            <div style="height:10px"></div>
+
+            <label class="small inlineLang"><span data-lang="es">Email</span><span data-lang="fr">Email</span><span data-lang="en">Email</span></label>
+            <input id="o_email" class="field" placeholder="tu@email.com" inputmode="email" />
+            <div style="height:10px"></div>
+
+            <label class="small inlineLang"><span data-lang="es">Producto</span><span data-lang="fr">Produit</span><span data-lang="en">Product</span></label>
+            <input id="o_product" class="field" placeholder="Ej: Pack 3 imanes — 49€" />
+            <div style="height:10px"></div>
+
+            <label class="small inlineLang"><span data-lang="es">Detalles</span><span data-lang="fr">Détails</span><span data-lang="en">Details</span></label>
+            <textarea id="o_details" class="field" placeholder="Texto, fecha, ciudad..."></textarea>
+
+            <div class="divider"></div>
+
+            <div class="row">
+              <button class="btn ok" type="button" id="sendEmailBtn">📩 <span class="inlineLang"><span data-lang="es">Enviar por email</span><span data-lang="fr">Envoyer par email</span><span data-lang="en">Send by email</span></span></button>
+              <a class="btn secondary" href="https://wa.me/34621283033" target="_blank" rel="noopener">💬 WhatsApp</a>
+            </div>
+
+            <div class="help inlineLang" style="margin-top:10px">
+              <span data-lang="es"><strong>Fotos:</strong> responde al email y adjunta tus imágenes (o envíalas por WhatsApp).</span>
+              <span data-lang="fr"><strong>Photos :</strong> réponds au mail et joins les images (ou envoie via WhatsApp).</span>
+              <span data-lang="en"><strong>Photos:</strong> reply to the email and attach images (or send via WhatsApp).</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="note inlineLang">
+              <span data-lang="es"><strong>Pago:</strong> PayPal o Bizum (email: <strong>souvenirs.prints@gmail.com</strong>)</span>
+              <span data-lang="fr"><strong>Paiement :</strong> PayPal ou Bizum (email : <strong>souvenirs.prints@gmail.com</strong>)</span>
+              <span data-lang="en"><strong>Payment:</strong> PayPal or Bizum (email: <strong>souvenirs.prints@gmail.com</strong>)</span>
+            </div>
+
+            <div style="height:10px"></div>
+
+            <div class="item" style="padding:14px">
+              <strong>Bizum</strong>
+              <div class="muted inlineLang">
+                <span data-lang="es">Bizum asociado al email: <strong>souvenirs.prints@gmail.com</strong></span>
+                <span data-lang="fr">Bizum lié à l’email : <strong>souvenirs.prints@gmail.com</strong></span>
+                <span data-lang="en">Bizum linked to email: <strong>souvenirs.prints@gmail.com</strong></span>
+              </div>
+              <button class="btn secondary" type="button" id="copyEmailBtn">📋 Copiar email</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="section" id="contact">
+        <div class="pill inlineLang"><span data-lang="es">📩 Contacto</span><span data-lang="fr">📩 Contact</span><span data-lang="en">📩 Contact</span></div>
+        <p class="sub" style="margin-top:10px">
+          Email : <strong>souvenirs.prints@gmail.com</strong><br>
+          WhatsApp : <strong>+34 621 28 30 33</strong><br>
+          TikTok : <strong>@souvenir.prints</strong>
+        </p>
+      </div>
+
+      <footer>
+        <div>© 2024 Souvenir Prints</div>
+        <div class="pill inlineLang">
+          <span data-lang="es">PayPal/Bizum · Confirmación por email</span>
+          <span data-lang="fr">PayPal/Bizum · Confirmation email</span>
+          <span data-lang="en">PayPal/Bizum · Email confirmation</span>
+        </div>
+      </footer>
+
+    </section>
+  </main>
+
+  <script>
+    // Lang
+    (function(){
+      const buttons = document.querySelectorAll('[data-setlang]');
+      function setLang(lang){
+        document.body.setAttribute('data-lang', lang);
+        buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.setlang === lang ? 'true' : 'false'));
+        try{ localStorage.setItem('sp_lang', lang); }catch(e){}
+      }
+      const saved = (()=>{ try{return localStorage.getItem('sp_lang');}catch(e){return null;} })();
+      if(saved){ setLang(saved); }
+      buttons.forEach(b => b.addEventListener('click', ()=>setLang(b.dataset.setlang)));
+    })();
+
+    // Pick product
+    (function(){
+      document.querySelectorAll('[data-pick]').forEach(a=>{
+        a.addEventListener('click', ()=>{
+          const p = a.getAttribute('data-pick') || '';
+          const input = document.getElementById('o_product');
+          if(input) input.value = p;
+        });
+      });
+    })();
+
+    // Mailto
+    (function(){
+      const to = "souvenirs.prints@gmail.com";
+      const btn = document.getElementById('sendEmailBtn');
+      function build(){
+        const name = (document.getElementById('o_name').value || '').trim();
+        const email = (document.getElementById('o_email').value || '').trim();
+        const product = (document.getElementById('o_product').value || '').trim();
+        const details = (document.getElementById('o_details').value || '').trim();
+
+        const subject = encodeURIComponent("Pedido / Order — " + (product || "Souvenir Prints"));
+        const bodyLines = [
+          "Hola Souvenir Prints,",
+          "",
+          "Quiero hacer un pedido:",
+          "- Producto: " + (product || "(sin especificar)"),
+          "- Nombre: " + (name || "(sin nombre)"),
+          "- Email: " + (email || "(sin email)"),
+          "",
+          "Detalles:",
+          (details || "(sin detalles)"),
+          "",
+          "Fotos: (adjunto en respuesta a este email o por WhatsApp)",
+          "",
+          "Gracias."
+        ];
+        const body = encodeURIComponent(bodyLines.join("\n"));
+        return `mailto:${to}?subject=${subject}&body=${body}`;
+      }
+      if(btn){
+        btn.addEventListener('click', ()=>{ window.location.href = build(); });
+      }
+    })();
+
+    // Copy email
+    (function(){
+      const b = document.getElementById('copyEmailBtn');
+      if(!b) return;
+      b.addEventListener('click', async ()=>{
+        try{
+          await navigator.clipboard.writeText('souvenirs.prints@gmail.com');
+          alert('Copiado: souvenirs.prints@gmail.com');
+        }catch(e){
+          alert('Copie manuellement: souvenirs.prints@gmail.com');
+        }
+      });
+    })();
+
+    // ✅ NO INLINE ERROR: si l'image ne charge pas -> placeholder
+    (function(){
+      const imgs = document.querySelectorAll('.heroMedia img');
+      imgs.forEach(img=>{
+        img.addEventListener('error', ()=> img.classList.add('is-broken'));
+      });
+    })();
+  </script>
+</body>
+</html>
